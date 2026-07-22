@@ -1,4 +1,7 @@
 package model
 
-class Priority {
+enum class Priority {
+    LOW,
+    MEDIUM,
+    HIGH
 }
