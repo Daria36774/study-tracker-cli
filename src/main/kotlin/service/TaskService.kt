@@ -10,7 +10,8 @@ class TaskService(
     private val repository: TaskRepository
 ) {
 
-    private var nextId = 1
+    private var nextId =
+        (repository.findAll().maxOfOrNull { task -> task.id } ?: 0) + 1
 
     fun createTask(
         title: String,

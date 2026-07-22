@@ -29,4 +29,8 @@ class TaskRepository {
         task.status = newStatus
         return true
     }
+
+    fun addAll(newTasks: List<StudyTask>) {
+        tasks.addAll(newTasks)
+    }
 }

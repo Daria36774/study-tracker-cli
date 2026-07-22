@@ -5,22 +5,47 @@ import model.StudyTask
 import model.TaskStatus
 import repository.TaskRepository
 import service.TaskService
+import storage.TaskFileStorage
 
 fun main() {
+    val storage = TaskFileStorage()
     val repository = TaskRepository()
+
+    val savedTasks = storage.load()
+    repository.addAll(savedTasks)
+
     val service = TaskService(repository)
+
+    println("Loaded ${savedTasks.size} saved tasks.")
 
     while (true) {
         printMenu()
 
         when (readln().trim()) {
-            "1" -> addTask(service)
+            "1" -> {
+                addTask(service)
+                storage.save(service.getAllTasks())
+            }
+
             "2" -> listTasks(service)
-            "3" -> completeTask(service)
-            "4" -> deleteTask(service)
+
+            "3" -> {
+                completeTask(service)
+                storage.save(service.getAllTasks())
+            }
+
+            "4" -> {
+                deleteTask(service)
+                storage.save(service.getAllTasks())
+            }
+
             "5" -> showStatistics(service)
+
             "6" -> filterTasks(service)
+
             "0" -> {
+                storage.save(service.getAllTasks())
+                println("Tasks saved.")
                 println("Goodbye!")
                 return
             }
