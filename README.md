@@ -1,37 +1,31 @@
 # Study Tracker CLI
 
-A command-line study task manager written in Kotlin.
+## Description
+A Kotlin command-line application for managing study tasks.
 
-## Current features
-
-- Create study tasks
-- Assign subjects and priorities
-- Mark tasks as completed
-- Delete tasks
+## Features
+- Create tasks
+- List tasks
+- Complete and delete tasks
+- Filter by subject, priority and status
 - Display progress statistics
-- Validate console input
+- Validate user input
 
-## Technologies
+## Architecture
+- model
+- repository
+- service
+- console interface
 
-- Kotlin
-- Gradle
-- Git and GitHub
+## Concepts practiced
+- Kotlin collections
+- Data classes and enums
+- Null safety
+- Validation
+- Layered architecture
+- Git branches and pull requests
 
-## Project structure
-
-- `model` contains the domain objects
-- `repository` stores the tasks
-- `service` contains validation and business logic
-- `Main.kt` handles console interaction
-
-## How to run
-
-Run the `main` function from IntelliJ IDEA.
-
-## Planned improvements
-
-- Save tasks to a file
-- Add filtering and sorting
-- Add unit tests
-- Replace console input with a REST API
-- Persist data using PostgreSQL
+## Future improvements
+- File or database persistence
+- Automated tests
+- REST API
