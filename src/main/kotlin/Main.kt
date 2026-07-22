@@ -1,6 +1,8 @@
 package studytracker
 
 import model.Priority
+import model.StudyTask
+import model.TaskStatus
 import repository.TaskRepository
 import service.TaskService
 
@@ -17,6 +19,7 @@ fun main() {
             "3" -> completeTask(service)
             "4" -> deleteTask(service)
             "5" -> showStatistics(service)
+            "6" -> filterTasks(service)
             "0" -> {
                 println("Goodbye!")
                 return
@@ -35,6 +38,7 @@ private fun printMenu() {
     println("3. Complete task")
     println("4. Delete task")
     println("5. Show statistics")
+    println("6. Filter tasks")
     println("0. Exit")
     print("Choose an option: ")
 }
@@ -132,4 +136,90 @@ private fun showStatistics(service: TaskService) {
 
     println("Completion: %.2f%%".format(percentage))
     println("Total estimated time: $totalMinutes minutes")
+}
+
+
+private fun filterTasks(service: TaskService) {
+    println()
+    println("=== Filter Tasks ===")
+    println("1. Filter by priority")
+    println("2. Filter by subject")
+    println("3. Filter by status")
+    print("Choose filter: ")
+
+    when (readln().trim()) {
+        "1" -> filterByPriority(service)
+        "2" -> filterBySubject(service)
+        "3" -> filterByStatus(service)
+        else -> println("Invalid filter option.")
+    }
+}
+
+private fun filterByPriority(service: TaskService) {
+    print("Priority (LOW, MEDIUM, HIGH): ")
+
+    val priority = try {
+        Priority.valueOf(
+            readln().trim().uppercase()
+        )
+    } catch (exception: IllegalArgumentException) {
+        println("Invalid priority.")
+        return
+    }
+
+    val filteredTasks = service.getTasksByPriority(priority)
+
+    printTasks(filteredTasks)
+}
+
+private fun filterBySubject(service: TaskService) {
+    print("Subject: ")
+    val subject = readln().trim()
+
+    if (subject.isBlank()) {
+        println("Subject must not be blank.")
+        return
+    }
+
+    val filteredTasks = service.getTasksBySubject(subject)
+
+    printTasks(filteredTasks)
+}
+
+private fun filterByStatus(service: TaskService) {
+    println("Available statuses:")
+    println("TODO")
+    println("IN_PROGRESS")
+    println("COMPLETED")
+    print("Status: ")
+
+    val status = try {
+        TaskStatus.valueOf(
+            readln().trim().uppercase()
+        )
+    } catch (exception: IllegalArgumentException) {
+        println("Invalid status.")
+        return
+    }
+
+    val filteredTasks = service.getTasksByStatus(status)
+
+    printTasks(filteredTasks)
+}
+
+private fun printTasks(tasks: List<StudyTask>) {
+    if (tasks.isEmpty()) {
+        println("No matching tasks found.")
+        return
+    }
+
+    tasks.forEach { task ->
+        println(
+            "[${task.id}] ${task.title} | " +
+                    "${task.subject} | " +
+                    "${task.estimatedMinutes} min | " +
+                    "${task.priority} | " +
+                    task.status
+        )
+    }
 }

@@ -76,4 +76,25 @@ class TaskService(
             it.estimatedMinutes
         }
     }
+
+    fun getTasksByPriority(priority: Priority): List<StudyTask> {
+        return repository.findAll()
+            .filter { task -> task.priority == priority }
+    }
+
+    fun getTasksBySubject(subject: String): List<StudyTask> {
+        return repository.findAll()
+            .filter { task ->
+                task.subject.equals(
+                    other = subject.trim(),
+                    ignoreCase = true
+                )
+            }
+    }
+
+    fun getTasksByStatus(status: TaskStatus): List<StudyTask> {
+        return repository.findAll()
+            .filter { task -> task.status == status }
+    }
 }
+
